@@ -26,7 +26,6 @@ rm -rf /tmp/customplugins
 
 # Установите зависимости и задайте API-ключ
 sudo npm install --omit=dev
-sudo cp .env .env
 sudo nano .env   # Впишите ваш KINOAPI_TOKEN
 ```
 
