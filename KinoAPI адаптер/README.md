@@ -9,14 +9,20 @@
 ## 1. Установка на Ubuntu (без Docker)
 
 ```bash
-# Установите Node.js 18+ (если ещё не установлен)
+rm -rf /tmp/customplugins# Установите Node.js 18+ (если ещё не установлен)
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 # Склонируйте файлы
-sudo mkdir -p /opt/kinoapi-adapter
-cd /opt/kinoapi-adapter
-
+cd /opt
+git clone --filter=blob:none --no-checkout https://github.com/crazym00n/customplugins /tmp/customplugins
+cd /tmp/customplugins
+git sparse-checkout init --cone
+git sparse-checkout set "KinoAPI адаптер"
+git checkout
+mkdir -p /opt/kinoapi-adapter
+cp -a "/tmp/customplugins/KinoAPI адаптер/." /opt/kinoapi-adapter/
+rm -rf /tmp/customplugins
 
 # Установите зависимости и задайте API-ключ
 sudo npm install --omit=dev
@@ -27,7 +33,7 @@ sudo nano .env   # Впишите ваш KINOAPI_TOKEN
 ## 2. Запуск как systemd-сервис
 
 ```bash
-sudo cp kinoapi-adapter.service /etc/systemd/system/
+sudo mv /opt/kinoapi-adapter/kinoapi-adapter.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now kinoapi-adapter
 sudo systemctl status kinoapi-adapter
@@ -69,3 +75,5 @@ curl -s "http://127.0.0.1:3005/3/movie/550?language=ru-RU" | grep poster_path
 ```
 
 В ответе должен вернуться URL вида `https://kinopoiskapiunofficial.tech/images/posters/kp/361.jpg` без упоминания `tmdb.org`.
+
+Откройте Lampac и попробуйте найти любую карточку фильма. Если нашел - вы великолепны :)
